@@ -32,17 +32,11 @@ class BarrageModule : XposedModule() {
             PKG_SYSTEMUI -> {
                 DualDisplayFeature.apply(this, param.classLoader)
             }
-
-            PKG_SECURITY_CENTER, PKG_SECURITY_CENTER_REMOTE -> {
-                HookUtil.log(this, Log.INFO, "安全服务进程，无核心功能: $pkg")
-            }
         }
     }
 
     companion object {
         const val PKG_BARRAGE = "com.xiaomi.barrage"
         const val PKG_SYSTEMUI = "com.android.systemui"
-        const val PKG_SECURITY_CENTER = "com.miui.securitycenter"
-        const val PKG_SECURITY_CENTER_REMOTE = "com.miui.securitycenter.remote"
     }
 }

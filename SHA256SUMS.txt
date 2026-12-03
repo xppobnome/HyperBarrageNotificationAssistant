@@ -1,1 +1,1 @@
-c8551d75ffc7e5fc0d4936cb7876a179cde262c957fd030d76fbd21162dd7eb0 *HyperBarrageNotificationAssistant-v1.0.0-arm64.apk
+a8864825e7adfe911dc9a6d5993e9adca55d826c5d558939362fbb8e5820dc45 *HyperBarrageNotificationAssistant-v1.0.0-arm64.apk

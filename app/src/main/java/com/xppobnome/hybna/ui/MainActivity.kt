@@ -9,6 +9,7 @@ import androidx.compose.runtime.setValue
 import com.xppobnome.hybna.Constants
 import com.xppobnome.hybna.FeatureConfig
 import com.xppobnome.hybna.FrameworkBridge
+import com.xppobnome.hybna.IconVisibility
 import com.xppobnome.hybna.ui.screen.HomeScreen
 import com.xppobnome.hybna.ui.theme.AppTheme
 
@@ -18,9 +19,13 @@ class MainActivity : ComponentActivity() {
     private var connected by mutableStateOf(false)
     private var config by mutableStateOf(FrameworkBridge.readConfig())
     private var scope by mutableStateOf(emptyList<String>())
+    private var hideIcon by mutableStateOf(false)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        // 读取本地偏好：图标隐藏状态
+        hideIcon = IconVisibility.isHidden(this)
 
         // 响应式监听框架连接状态（绑定/断开都会触发 UI 刷新）
         FrameworkBridge.addListener(::onConnectedChanged)
@@ -33,7 +38,9 @@ class MainActivity : ComponentActivity() {
                     frameworkLabel = FrameworkBridge.frameworkLabel,
                     config = config,
                     scope = scope,
+                    hideIcon = hideIcon,
                     onConfigChange = ::onConfigChange,
+                    onHideIconChange = ::onHideIconChange,
                 )
             }
         }
@@ -58,6 +65,10 @@ class MainActivity : ComponentActivity() {
     private fun onConfigChange(new: FeatureConfig.Config) {
         config = new
         FrameworkBridge.writeConfig(new)
+    }
+
+    private fun onHideIconChange(hide: Boolean) {
+        hideIcon = IconVisibility.setHidden(this, hide)
     }
 
     override fun onDestroy() {

@@ -1,25 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 澎湃弹幕通知助手 · 图标前景：对话气泡 + 三条弹幕 + 向下穿透箭头 -->
+<!-- 澎湃弹幕通知助手 · 图标前景：三条横向飘过的弹幕条 -->
+<!-- 设计：直接用弹幕本体的视觉——三条圆角横条错落排布，纯白主体最亮，
+     前后两条半透明形成飘过的层次感。不含气泡/头像/箭头等额外元素，极简。
+     元素收在安全区（108 视口的 24~84）内，任意桌面形状裁剪都完整可见。 -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
 
-    <!-- 对话气泡（弹幕载体） -->
+    <!-- 上层弹幕（偏右，短，半透明） -->
+    <group android:alpha="0.55">
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M43,34 L75,34 A5,5 0 0 1 75,44 L43,44 A5,5 0 0 1 43,34 Z" />
+    </group>
+
+    <!-- 主体弹幕（最长，纯白，视觉焦点） -->
     <path
         android:fillColor="#FFFFFF"
-        android:pathData="M34,30 L74,30 Q82,30 82,38 L82,58 Q82,66 74,66 L48,66 L36,76 L36,66 Q30,66 30,58 L30,38 Q30,30 34,30 Z" />
+        android:pathData="M30,48 L78,48 A6,6 0 0 1 78,60 L30,60 A6,6 0 0 1 30,48 Z" />
 
-    <!-- 三条弹幕文字线 -->
-    <path
-        android:pathData="M38,42 L66,42 M38,50 L72,50 M38,58 L56,58"
-        android:strokeColor="#2979FF"
-        android:strokeLineCap="round"
-        android:strokeWidth="4" />
-
-    <!-- 向下穿透箭头 -->
-    <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M49,79 L59,79 L54,86 Z" />
+    <!-- 下层弹幕（偏左，中等，半透明） -->
+    <group android:alpha="0.78">
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M35,64 L65,64 A5,5 0 0 1 65,74 L35,74 A5,5 0 0 1 35,64 Z" />
+    </group>
 </vector>

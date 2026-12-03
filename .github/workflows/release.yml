@@ -43,11 +43,15 @@ jobs:
           ls -lh release-artifact/*.apk
           cat release-artifact/SHA256SUMS.txt
 
-      - name: Create release and upload APK
+      - name: Create or update release and upload APK
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: ${{ steps.tag.outputs.value }}
         run: |
+          # 若同名 Release 已存在则先删除，保证重复发布时能替换成最新 APK
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release delete "$TAG" --repo "$GITHUB_REPOSITORY" --yes
+          fi
           gh release create "$TAG" \
             --repo "$GITHUB_REPOSITORY" \
             --title "$TAG · 澎湃弹幕通知助手" \

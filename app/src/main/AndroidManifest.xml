@@ -24,16 +24,36 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Xiaomi_Barrage_Notification_Assistant">
 
-        <!-- ===== 模块主界面 ===== -->
+        <!-- ===== 模块主界面 =====
+             恢复入口：真实 MainActivity 保留 MAIN + MODULE_SETTINGS。
+             LSPosed 官方 AppHelper.getSettingsIntent 会优先解析这个组合，
+             因此即使桌面入口被禁用，仍可从「LSPosed → 模块 → 模块设置」进入。
+             注意：这里不能带 LAUNCHER category，否则会重新出现在桌面。 -->
         <activity
             android:name=".ui.MainActivity"
             android:exported="true"
             android:label="@string/app_name">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="de.robv.android.xposed.category.MODULE_SETTINGS" />
             </intent-filter>
         </activity>
+
+        <!-- 桌面入口别名：唯一带 LAUNCHER 的组件。
+             隐藏图标时直接禁用本 alias，桌面图标与文字一并消失。 -->
+        <activity-alias
+            android:name=".ui.MainActivityAlias"
+            android:enabled="true"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_round"
+            android:targetActivity=".ui.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
 
         <!-- ===== 应用选择页（自定义弹幕应用 / 点击穿透应用） ===== -->
         <activity

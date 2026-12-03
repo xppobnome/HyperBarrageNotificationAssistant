@@ -12,6 +12,8 @@ class XmbnaApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        // 按持久化状态校准桌面入口，防止进程被杀或升级后组件状态与开关不一致
+        runCatching { IconVisibility.sync(this) }
         FrameworkBridge.start()
     }
 }

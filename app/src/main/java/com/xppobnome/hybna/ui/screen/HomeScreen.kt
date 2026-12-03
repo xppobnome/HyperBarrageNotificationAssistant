@@ -1,6 +1,7 @@
 package com.xppobnome.hybna.ui.screen
 
 import android.content.Intent
+import android.net.Uri
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -23,6 +24,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -45,7 +47,9 @@ fun HomeScreen(
     frameworkLabel: String? = null,
     config: FeatureConfig.Config = FeatureConfig.Config(),
     scope: List<String> = emptyList(),
+    hideIcon: Boolean = false,
     onConfigChange: (FeatureConfig.Config) -> Unit = {},
+    onHideIconChange: (Boolean) -> Unit = {},
 ) {
     val scrollBehavior = MiuixScrollBehavior()
     val context = LocalContext.current
@@ -91,6 +95,10 @@ fun HomeScreen(
 
             item { SmallTitle(text = "使用步骤") }
             item { StepsCard() }
+            item { Spacer(Modifier.height(8.dp)) }
+
+            item { SmallTitle(text = "外观") }
+            item { AppearanceCard(hideIcon, onHideIconChange) }
             item { Spacer(Modifier.height(8.dp)) }
 
             item { SmallTitle(text = "关于") }
@@ -301,6 +309,26 @@ private fun StepsCard() {
 
 private data class Step(val text: String)
 
+// ---------------------------------------------------------------- 外观
+
+@Composable
+private fun AppearanceCard(
+    hideIcon: Boolean,
+    onHideIconChange: (Boolean) -> Unit,
+) {
+    Card(
+        modifier = Modifier.padding(horizontal = 12.dp),
+        insideMargin = PaddingValues(16.dp),
+    ) {
+        SwitchRow(
+            title = "隐藏桌面图标",
+            description = "彻底隐藏桌面图标与名称，之后从「LSPosed → 模块 → 澎湃弹幕通知助手 → 模块设置」进入本页关闭",
+            checked = hideIcon,
+            onCheckedChange = onHideIconChange,
+        )
+    }
+}
+
 // ---------------------------------------------------------------- 关于
 
 @Composable
@@ -312,7 +340,7 @@ private fun AboutCard() {
         InfoRow("模块版本", "v${BuildInfo.VERSION} · ${BuildInfo.BUILD_DATE}")
         InfoRow("适配版本", "弹幕通知 3.0.0")
         InfoRow("适用环境", "澎湃OS · Root · LSPosed 1.8.0+")
-        InfoRow("项目仓库", "https://github.com/xppobnome/HyperBarrageNotificationAssistant")
+        RepoLinkRow()
         InfoRow("声明", "仅供个人设备学习研究使用")
     }
 }
@@ -328,6 +356,34 @@ private fun InfoRow(label: String, value: String) {
         Text(text = label, color = MiuixTheme.colorScheme.onSurfaceVariantSummary, fontSize = 14.sp)
         Spacer(Modifier.width(12.dp))
         Text(text = value, color = MiuixTheme.colorScheme.onSurface, fontSize = 14.sp)
+    }
+}
+
+/** 项目仓库链接：蓝色可点击，点击后用系统浏览器打开 */
+@Composable
+private fun RepoLinkRow() {
+    val context = LocalContext.current
+    val url = "https://github.com/xppobnome/HyperBarrageNotificationAssistant"
+    Row(
+        modifier = Modifier
+            .padding(top = 8.dp)
+            .clip(RoundedCornerShape(6.dp))
+            .clickable {
+                runCatching {
+                    context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+                }
+            }
+            .padding(vertical = 2.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(text = "项目仓库", color = MiuixTheme.colorScheme.onSurfaceVariantSummary, fontSize = 14.sp)
+        Spacer(Modifier.width(12.dp))
+        Text(
+            text = url,
+            color = XiaomiBlue,
+            fontSize = 14.sp,
+            textDecoration = TextDecoration.Underline,
+        )
     }
 }
 

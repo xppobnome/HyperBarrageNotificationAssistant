@@ -25,6 +25,25 @@
 
 ---
 
+## 下载
+
+从 GitHub Releases 获取最新 APK：
+
+> **[前往 GitHub Releases 下载最新版](https://github.com/xppobnome/HyperBarrageNotificationAssistant/releases/latest)**
+
+当前发布版本：`v1.0.0` · 仅 `arm64-v8a` · 约 2.4 MB
+
+Release 页面包含以下文件：
+
+| 文件 | 说明 |
+| --- | --- |
+| `HyperBarrageNotificationAssistant-v1.0.0-arm64.apk` | 安装包 |
+| `SHA256SUMS.txt` | APK 的 SHA-256 校验和 |
+
+如需自行构建，见下方「构建方法」。
+
+---
+
 ## 环境要求
 
 - Android 13+（API 33）

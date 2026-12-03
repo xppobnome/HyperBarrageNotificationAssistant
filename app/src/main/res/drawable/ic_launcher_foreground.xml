@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 澎湃弹幕通知助手 · 图标前景：对话气泡 + 三条弹幕 + 向下穿透箭头 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- 对话气泡（弹幕载体） -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M34,30 L74,30 Q82,30 82,38 L82,58 Q82,66 74,66 L48,66 L36,76 L36,66 Q30,66 30,58 L30,38 Q30,30 34,30 Z" />
+
+    <!-- 三条弹幕文字线 -->
+    <path
+        android:pathData="M38,42 L66,42 M38,50 L72,50 M38,58 L56,58"
+        android:strokeColor="#2979FF"
+        android:strokeLineCap="round"
+        android:strokeWidth="4" />
+
+    <!-- 向下穿透箭头 -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M49,79 L59,79 L54,86 Z" />
+</vector>

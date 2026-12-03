@@ -1,0 +1,11 @@
+# ---- Xposed 模块入口：LSPosed 按 java_init.list 中的类名反射实例化，必须保留类名与默认构造 ----
+-keep class com.xppobnome.hybna.hook.BarrageModule { *; }
+
+# ---- Hook 实现：避免 R8 改写类名/方法名导致反射定位失败 ----
+-keep class com.xppobnome.hybna.hook.** { *; }
+
+# ---- libxposed API（compileOnly）运行时由框架提供，避免 R8 报缺失告警 ----
+-dontwarn io.github.libxposed.**
+
+# ---- libxposed service（implementation）反射调用保持类名 ----
+-keep class io.github.libxposed.service.** { *; }

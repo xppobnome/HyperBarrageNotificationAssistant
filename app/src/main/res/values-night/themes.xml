@@ -1,0 +1,6 @@
+<resources>
+    <!-- 深色模式：系统深色 NoActionBar 主题 -->
+    <style name="Theme.Xiaomi_Barrage_Notification_Assistant" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

@@ -1,0 +1,21 @@
+[versions]
+agp = "9.4.1"
+kotlin = "2.4.21"
+miuix = "0.9.5-rc03"
+activityCompose = "1.13.0"
+libxposed = "102.0.0"
+
+[libraries]
+# 小米 HyperOS 风格 UI 库（Miuix，Maven Central：top.yukonga.miuix.kmp）
+miuix-ui = { group = "top.yukonga.miuix.kmp", name = "miuix-ui", version.ref = "miuix" }
+# Compose Activity 宿主
+androidx-activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "activityCompose" }
+# libxposed API 102：模块侧 Hook 核心（compileOnly）
+libxposed-api = { group = "io.github.libxposed", name = "api", version.ref = "libxposed" }
+# libxposed service：应用侧连接框架检测激活状态与获取版本（implementation）
+libxposed-service = { group = "io.github.libxposed", name = "service", version.ref = "libxposed" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }

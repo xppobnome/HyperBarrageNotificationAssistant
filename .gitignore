@@ -1,0 +1,60 @@
+# ============ 签名材料（绝不提交） ============
+*.jks
+*.keystore
+*.pepk
+*.p12
+*.pfx
+*.pem
+*.key
+signing.properties
+keystore.properties
+*keystore*
+*storePassword*
+*keyPassword*
+*keyAlias*
+*.gpg
+*.asc
+
+# ============ 本地配置 ============
+/local.properties
+local.properties
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# ============ Gradle / 构建产物 ============
+.gradle/
+/build
+**/build/
+/captures
+.externalNativeBuild
+.cxx
+.kotlin/
+release/
+outputs/
+
+# ============ APK / 中间产物（Release 由 GitHub Release 分发） ============
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+
+# ============ 内部分析数据 / 第三方样本（不对外发布） ============
+.workbuddy/
+*.log
+target.apk
+
+# ============ 系统 / 编辑器 ============
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# ============ Android generated ============
+/app/src/main/generated/
+/app/src/test/generated/

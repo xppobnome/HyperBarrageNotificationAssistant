@@ -31,13 +31,13 @@
 
 > **[前往 GitHub Releases 下载最新版](https://github.com/xppobnome/HyperBarrageNotificationAssistant/releases/latest)**
 
-当前发布版本：`v1.0.0` · 仅 `arm64-v8a` · 约 2.4 MB
+当前发布版本：`v1.0.1` · 仅 `arm64-v8a` · 约 2.4 MB
 
 Release 页面包含以下文件：
 
 | 文件 | 说明 |
 | --- | --- |
-| `HyperBarrageNotificationAssistant-v1.0.0-arm64.apk` | 安装包 |
+| `HyperBarrageNotificationAssistant-v1.0.1-arm64.apk` | 安装包 |
 | `SHA256SUMS.txt` | APK 的 SHA-256 校验和 |
 
 如需自行构建，见下方「构建方法」。
@@ -121,7 +121,7 @@ app/build/outputs/apk/release/app-release.apk
 adb logcat -s Xmbna
 ```
 
-日志中包含模块版本（`v1.0.0`）、注入点、配置命中情况等信息，便于确认目标进程加载的是否为最新代码。
+日志中包含模块版本（`v1.0.1`）、注入点、配置命中情况等信息，便于确认目标进程加载的是否为最新代码。
 
 ---
 
